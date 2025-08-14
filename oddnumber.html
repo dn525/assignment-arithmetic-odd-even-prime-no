@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Odd Numbers - Phone View</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .phone {
+            background-color: #222;
+            border-radius: 30px;
+            width: 300px;
+            height: 600px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .screen {
+            background-color: white;
+            flex: 1;
+            width: 100%;
+            border-radius: 20px;
+            padding: 15px;
+            overflow-y: auto;
+            font-size: 18px;
+            text-align: center;
+        }
+        .speaker {
+            width: 60px;
+            height: 6px;
+            background-color: #555;
+            border-radius: 3px;
+            margin-bottom: 15px;
+        }
+        .home-btn {
+            width: 50px;
+            height: 50px;
+            background-color: #444;
+            border-radius: 50%;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 8px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .reset-btn {
+            background-color: #f44336;
+        }
+        .reset-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone">
+        <div class="speaker"></div>
+        <div class="screen" id="screen">Press the button to show odd numbers</div>
+        <div>
+            <button onclick="showOddNumbers()">Show Odd Numbers</button>
+            <button class="reset-btn" onclick="resetScreen()">Reset</button>
+        </div>
+        <div class="home-btn"></div>
+    </div>
+
+    <script>
+        function showOddNumbers() {
+            let screen = document.getElementById("screen");
+            let oddNumbers = "";
+
+            for (let i = 0; i <= 200; i++) {
+                if (i % 2 !== 0) {
+                    oddNumbers += i + "<br>";
+                }
+            }
+
+            screen.innerHTML = oddNumbers;
+        }
+
+        function resetScreen() {
+            document.getElementById("screen").innerHTML = "Press the button to show odd numbers";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reverse Number</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+        input {
+            padding: 5px;
+            width: 150px;
+        }
+        button {
+            padding: 5px 10px;
+            margin-left: 5px;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Number Reverser</h1>
+    
+    <input type="number" id="number" placeholder="Enter a number">
+    <button onclick="reverseNumber()">Reverse</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function reverseNumber() {
+            let num = document.getElementById("number").value;
+            let result = document.getElementById("result");
+
+            if (num === "") {
+                result.innerHTML = "Please enter a number.";
+                result.style.color = "red";
+                return;
+            }
+
+            // Reverse the number by converting to string, splitting, reversing, and joining
+            let reversed = num.toString().split('').reverse().join('');
+            
+            // If it was a negative number, keep the negative sign at the front
+            if (num < 0) {
+                reversed = "-" + reversed.replace("-", "");
+            }
+
+            result.innerHTML = "Reversed Number: " + reversed;
+            result.style.color = "green";
+        }
+    </script>
+
+</body>
+</html>
